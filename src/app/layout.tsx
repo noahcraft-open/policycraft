@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    canonical: "https://policycraft.vercel.app",
+  },
 };
 
 export default function RootLayout({

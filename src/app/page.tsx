@@ -87,9 +87,30 @@ const faqs = [
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "PolicyCraft",
+  description:
+    "Free AI-powered privacy policy, terms of service, and cookie policy generator. GDPR, CCPA, and APPI compliant.",
+  url: "https://policycraft.vercel.app",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Header */}
       <header className="border-b border-gray-100">
         <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
@@ -113,8 +134,8 @@ export default function Home() {
           <span className="text-indigo-600">Privacy Policy</span> in Minutes
         </h1>
         <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-          Free, GDPR & CCPA compliant privacy policy generator for your website
-          or app. No signup required. Used by 10,000+ websites worldwide.
+          Free Privacy Policy, Terms of Service, and Cookie Policy generator.
+          GDPR & CCPA compliant. No signup required.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <Link
